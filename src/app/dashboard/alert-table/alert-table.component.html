@@ -1,0 +1,114 @@
+<app-alert-cards></app-alert-cards>
+
+<app-filters (filter)="onFilter($event)"></app-filters>
+
+<div class="table-container">
+  <div class="table-header">
+    <h2>Active Threats & Alerts</h2>
+    <div class="table-actions">
+      <button class="action-btn secondary">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polyline points="23 4 23 10 17 10"></polyline>
+          <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+        </svg>
+        Refresh
+      </button>
+      <button class="action-btn primary">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+          <polyline points="7 10 12 15 17 10"></polyline>
+          <line x1="12" y1="15" x2="12" y2="3"></line>
+        </svg>
+        Export
+      </button>
+    </div>
+  </div>
+
+  <div class="table-wrapper">
+    <table class="alerts-table">
+      <thead>
+        <tr>
+          <th>
+            <div class="th-content">
+              <span>Alert Title</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="12" y1="5" x2="12" y2="19"></line>
+                <polyline points="19 12 12 19 5 12"></polyline>
+              </svg>
+            </div>
+          </th>
+          <th>
+            <div class="th-content">
+              <span>Severity</span>
+            </div>
+          </th>
+          <th>
+            <div class="th-content">
+              <span>Source IP</span>
+            </div>
+          </th>
+          <th>
+            <div class="th-content">
+              <span>Status</span>
+            </div>
+          </th>
+          <th>
+            <div class="th-content">
+              <span>MITRE ATT&CK</span>
+            </div>
+          </th>
+          <th>
+            <div class="th-content">
+              <span>Actions</span>
+            </div>
+          </th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let alert of alerts" class="alert-row">
+          <td>
+            <div class="alert-title">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+              </svg>
+              <span>{{ alert.title }}</span>
+            </div>
+          </td>
+          <td>
+            <span class="severity-badge" [class.critical]="alert.severity === 'High'" 
+                  [class.warning]="alert.severity === 'Medium'" 
+                  [class.success]="alert.severity === 'Low'">
+              {{ alert.severity }}
+            </span>
+          </td>
+          <td>
+            <code class="ip-address">{{ alert.sourceIp }}</code>
+          </td>
+          <td>
+            <span class="status-badge" [class.new]="alert.status === 'New'"
+                  [class.investigating]="alert.status === 'Investigating'"
+                  [class.closed]="alert.status === 'Closed'">
+              {{ alert.status }}
+            </span>
+          </td>
+          <td>
+            <div class="mitre-tags">
+              <span class="mitre-tag" *ngFor="let technique of alert.mitre">
+                {{ technique }}
+              </span>
+            </div>
+          </td>
+          <td>
+            <button class="view-btn" (click)="viewIncident(alert.id)">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                <circle cx="12" cy="12" r="3"></circle>
+              </svg>
+              View Details
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

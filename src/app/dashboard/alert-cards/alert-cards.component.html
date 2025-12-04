@@ -1,0 +1,58 @@
+<div class="alert-cards-container">
+  <div class="alert-card critical">
+    <div class="card-icon">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+        <line x1="12" y1="9" x2="12" y2="13"/>
+        <line x1="12" y1="17" x2="12.01" y2="17"/>
+      </svg>
+    </div>
+    <div class="card-content">
+      <div class="card-label">Critical Alerts</div>
+      <div class="card-value">{{ high }}</div>
+    </div>
+    <div class="card-trend up">+12%</div>
+  </div>
+
+  <div class="alert-card warning">
+    <div class="card-icon">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="12" cy="12" r="10"/>
+        <line x1="12" y1="8" x2="12" y2="12"/>
+        <line x1="12" y1="16" x2="12.01" y2="16"/>
+      </svg>
+    </div>
+    <div class="card-content">
+      <div class="card-label">Medium Priority</div>
+      <div class="card-value">{{ medium }}</div>
+    </div>
+    <div class="card-trend up">+8%</div>
+  </div>
+
+  <div class="alert-card success">
+    <div class="card-icon">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+        <polyline points="22 4 12 14.01 9 11.01"/>
+      </svg>
+    </div>
+    <div class="card-content">
+      <div class="card-label">Low Priority</div>
+      <div class="card-value">{{ low }}</div>
+    </div>
+    <div class="card-trend down">-5%</div>
+  </div>
+
+  <div class="alert-card info">
+    <div class="card-icon">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+      </svg>
+    </div>
+    <div class="card-content">
+      <div class="card-label">Total Events</div>
+      <div class="card-value">{{ high + medium + low }}</div>
+    </div>
+    <div class="card-trend neutral">Live</div>
+  </div>
+</div>

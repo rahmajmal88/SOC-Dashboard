@@ -1,0 +1,138 @@
+.filters-container {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  padding: 1.5rem;
+  margin-bottom: 2rem;
+  box-shadow: var(--shadow-md);
+}
+
+.filters-header {
+  margin-bottom: 1rem;
+}
+
+.filters-header h3 {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin: 0 0 0.25rem 0;
+}
+
+.filters-subtitle {
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+}
+
+.filter-buttons {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.filter-btn {
+  flex: 1;
+  min-width: 120px;
+  padding: 0.875rem 1.25rem;
+  border: 2px solid var(--border-color);
+  border-radius: 12px;
+  background: var(--bg-tertiary);
+  color: var(--text-primary);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  transition: all var(--transition-fast);
+  position: relative;
+  overflow: hidden;
+}
+
+.filter-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: var(--btn-gradient);
+  opacity: 0;
+  transition: opacity var(--transition-fast);
+}
+
+.filter-btn > * {
+  position: relative;
+  z-index: 1;
+}
+
+.filter-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--btn-color);
+}
+
+.filter-btn:hover::before {
+  opacity: 0.1;
+}
+
+.filter-btn:active {
+  transform: translateY(0);
+}
+
+.filter-btn.all {
+  --btn-color: var(--accent-primary);
+  --btn-gradient: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+}
+
+.filter-btn.all:hover {
+  color: var(--accent-primary);
+}
+
+.filter-btn.critical {
+  --btn-color: var(--critical);
+  --btn-gradient: var(--critical);
+}
+
+.filter-btn.critical:hover {
+  color: var(--critical);
+}
+
+.filter-btn.warning {
+  --btn-color: var(--high);
+  --btn-gradient: var(--high);
+}
+
+.filter-btn.warning:hover {
+  color: var(--high);
+}
+
+.filter-btn.success {
+  --btn-color: var(--low);
+  --btn-gradient: var(--low);
+}
+
+.filter-btn.success:hover {
+  color: var(--low);
+}
+
+.filter-icon {
+  font-size: 1.25rem;
+}
+
+@media (max-width: 768px) {
+  .filter-buttons {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .filter-btn {
+    min-width: unset;
+  }
+}
+
+@media (max-width: 480px) {
+  .filter-buttons {
+    grid-template-columns: 1fr;
+  }
+}

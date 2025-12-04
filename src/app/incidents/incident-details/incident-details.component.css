@@ -1,0 +1,371 @@
+.incident-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.incident-header {
+  margin-bottom: 2rem;
+}
+
+.back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.625rem 1rem;
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  margin-bottom: 1rem;
+}
+
+.back-btn:hover {
+  background: var(--bg-tertiary);
+  transform: translateX(-4px);
+}
+
+.incident-header h2 {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.incident-content {
+  animation: fadeInUp 0.5s ease-out;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.incident-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.info-card {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  padding: 1.5rem;
+  box-shadow: var(--shadow-md);
+  transition: all var(--transition-normal);
+}
+
+.info-card:hover {
+  box-shadow: var(--shadow-lg);
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.card-header svg {
+  color: var(--accent-primary);
+}
+
+.card-header h3 {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.status-card {
+  grid-column: 1;
+}
+
+.description-card {
+  grid-column: 2;
+  grid-row: 1 / 3;
+}
+
+.timeline-card {
+  grid-column: 1;
+  grid-row: 2 / 4;
+}
+
+.notes-card {
+  grid-column: 2;
+  grid-row: 3;
+}
+
+.status-content {
+  display: flex;
+  justify-content: center;
+  padding: 2rem 0;
+}
+
+.status-badge.large {
+  font-size: 1.25rem;
+  padding: 0.75rem 2rem;
+  border-radius: 12px;
+}
+
+.status-badge.open {
+  background: rgba(239, 68, 68, 0.1);
+  color: var(--critical);
+  border: 2px solid rgba(239, 68, 68, 0.3);
+}
+
+.status-badge.resolved {
+  background: rgba(34, 197, 94, 0.1);
+  color: var(--low);
+  border: 2px solid rgba(34, 197, 94, 0.3);
+}
+
+.description-content p {
+  color: var(--text-primary);
+  line-height: 1.8;
+  margin: 0;
+}
+
+.timeline-content {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.timeline-item {
+  display: flex;
+  gap: 1rem;
+}
+
+.timeline-marker {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.timeline-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--accent-primary);
+  border: 3px solid var(--bg-secondary);
+  box-shadow: 0 0 0 3px var(--accent-primary);
+  z-index: 1;
+}
+
+.timeline-line {
+  width: 2px;
+  flex: 1;
+  background: var(--border-color);
+  margin-top: 0.25rem;
+}
+
+.timeline-text {
+  flex: 1;
+  padding-bottom: 0.5rem;
+}
+
+.timeline-step {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--accent-primary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 0.25rem;
+}
+
+.timeline-text p {
+  color: var(--text-primary);
+  margin: 0;
+  line-height: 1.6;
+}
+
+.notes-content {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.note-box {
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 1rem;
+}
+
+.note-box p {
+  color: var(--text-primary);
+  margin: 0;
+  line-height: 1.6;
+}
+
+.add-note-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.75rem;
+  border: 2px dashed var(--border-color);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.add-note-btn:hover {
+  border-color: var(--accent-primary);
+  color: var(--accent-primary);
+  background: rgba(59, 130, 246, 0.05);
+}
+
+.action-panel {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.action-button {
+  flex: 1;
+  min-width: 200px;
+  padding: 1rem 1.5rem;
+  border-radius: 12px;
+  border: 1px solid var(--border-color);
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  transition: all var(--transition-fast);
+}
+
+.action-button:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.action-button.escalate {
+  border-color: var(--critical);
+  color: var(--critical);
+}
+
+.action-button.escalate:hover {
+  background: var(--critical);
+  color: white;
+}
+
+.action-button.assign {
+  border-color: var(--accent-primary);
+  color: var(--accent-primary);
+}
+
+.action-button.assign:hover {
+  background: var(--accent-primary);
+  color: white;
+}
+
+.action-button.resolve {
+  border-color: var(--low);
+  color: var(--low);
+}
+
+.action-button.resolve:hover {
+  background: var(--low);
+  color: white;
+}
+
+.no-incident {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 4rem 2rem;
+  text-align: center;
+}
+
+.no-incident svg {
+  color: var(--text-muted);
+  margin-bottom: 1.5rem;
+}
+
+.no-incident h3 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 0.5rem;
+}
+
+.no-incident p {
+  color: var(--text-secondary);
+  margin-bottom: 2rem;
+}
+
+.back-to-dashboard-btn {
+  padding: 0.875rem 1.5rem;
+  border-radius: 10px;
+  border: none;
+  background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+  color: white;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.back-to-dashboard-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 20px rgba(59, 130, 246, 0.4);
+}
+
+@media (max-width: 1024px) {
+  .incident-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .status-card,
+  .description-card,
+  .timeline-card,
+  .notes-card {
+    grid-column: 1 !important;
+    grid-row: auto !important;
+  }
+  
+  .action-panel {
+    flex-direction: column;
+  }
+  
+  .action-button {
+    min-width: unset;
+  }
+}
+
+@media (max-width: 640px) {
+  .incident-header h2 {
+    font-size: 1.5rem;
+  }
+  
+  .info-card {
+    padding: 1rem;
+  }
+}

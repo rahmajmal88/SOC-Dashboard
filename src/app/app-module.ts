@@ -3,6 +3,9 @@ import { BrowserModule, provideClientHydration, withEventReplay } from '@angular
 
 import { AppRoutingModule } from './app-routing-module';
 import { App } from './app';
+import { DashboardModule } from './dashboard/dashboard-module';
+import { AuthModule } from './auth/auth-module';
+import { IncidentsModule } from './incidents/incidents-module';
 
 @NgModule({
   declarations: [
@@ -10,7 +13,10 @@ import { App } from './app';
   ],
   imports: [
     BrowserModule,
-    AppRoutingModule
+    AppRoutingModule,
+    DashboardModule,
+    AuthModule,
+    IncidentsModule
   ],
   providers: [
     provideBrowserGlobalErrorListeners(),

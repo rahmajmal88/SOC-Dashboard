@@ -1,0 +1,24 @@
+<div class="filters-container">
+  <div class="filters-header">
+    <h3>Filter Alerts</h3>
+    <span class="filters-subtitle">Select severity level</span>
+  </div>
+  <div class="filter-buttons">
+    <button class="filter-btn all" (click)="applyFilter('All')">
+      <span class="filter-icon">⚡</span>
+      <span>All Alerts</span>
+    </button>
+    <button class="filter-btn critical" (click)="applyFilter('High')">
+      <span class="filter-icon">🔴</span>
+      <span>Critical</span>
+    </button>
+    <button class="filter-btn warning" (click)="applyFilter('Medium')">
+      <span class="filter-icon">🟡</span>
+      <span>Medium</span>
+    </button>
+    <button class="filter-btn success" (click)="applyFilter('Low')">
+      <span class="filter-icon">🟢</span>
+      <span>Low</span>
+    </button>
+  </div>
+</div>
